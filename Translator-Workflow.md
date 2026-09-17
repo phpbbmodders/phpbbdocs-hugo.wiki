@@ -69,9 +69,10 @@ Leave code samples, file paths, URLs, and RST/DocBook markup
 untouched; only the translatable prose changes. See
 `docs/translation-process-prompt.md` for the fuller writing-conventions
 guidance (internal named-reference handling, what to leave in English,
-etc.) and, once translated, `docs/TODO/language.md`'s terminology-audit
-process for verifying quoted UI strings actually match the real phpBB
-software.
+etc.) and, once translated, that same doc's terminology-audit process
+for verifying quoted UI strings actually match the real phpBB software
+(the writeup goes in `phpbbdocs-languages`'s own `terminology/<code>/`,
+not `phpbbdocs-hugo`; see step 7 below).
 
 There's no requirement to finish both families, or finish either one in
 a single sitting: `status`/`devdocs-status` (next step) work correctly
@@ -184,10 +185,13 @@ individual commit message on your branch matters less than the PR
 title (GitHub uses the PR title as the squash commit's subject line by
 default).
 
-Any `docs/TODO/` writeup (terminology audit, human-review notes,
-supplementary glossary) is a separate commit, in the `phpbbdocs-hugo`
-repo instead, following the conventions in
-`docs/translation-process-prompt.md`.
+Any terminology-audit writeup (terminology audit, human-review notes,
+supplementary glossary) is a separate commit in *this same*
+`phpbbdocs-languages` repo, under `terminology/<code>/`, not in
+`phpbbdocs-hugo`. See `docs/translation-process-prompt.md` (in
+`phpbbdocs-hugo`) for the conventions and
+[`terminology/README.md`](https://github.com/phpbbmodders/phpbbdocs-languages/blob/main/terminology/README.md)
+for the pattern to follow.
 
 ## Ongoing workflow: updating an already-translated language
 

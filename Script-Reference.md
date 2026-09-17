@@ -8,9 +8,11 @@ examples below use `fr` (French) for the end-user docs and `de_x_sie`
 translated in this project. Swap in any other language code from
 `docs/phpbb-hugo-languages.md`.
 
-See [Translator Workflow](Translator-Workflow) for how these commands
-chain together into an actual day-to-day process, rather than a
-command-by-command reference like this page.
+This page is a command-by-command reference, not a workflow. See
+[Build & Publish Workflow](Build-Workflow) for rebuilding and
+publishing the whole site, or [Translator Workflow](Translator-Workflow)
+for one language's translation process end to end, to see these
+commands chained together in order.
 
 ---
 
