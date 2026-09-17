@@ -135,13 +135,59 @@ content all look right before committing.
 
 ### 7. Commit and open a PR
 
-The `.po` catalogs live in `phpbbdocs-languages`; that's the repo your
-commit goes in for the translation work. Follow that repo's own
-branch/PR conventions (see recent merged PRs there for the pattern,
-e.g. [phpbbdocs-languages#10](https://github.com/phpbbmodders/phpbbdocs-languages/pull/10)).
+The `.po` catalogs live in `phpbbdocs-languages`, so that's the repo
+your commit goes in. From that repo's root:
+
+```bash
+git checkout -b add-es-devdocs-translation
+git add es/
+git commit -m "Add complete Spanish translation of dev-docs (development/)"
+git push -u origin add-es-devdocs-translation
+gh pr create --title "Add complete Spanish translation of dev-docs (development/)" --body "..."
+```
+
+**Branch name**: `add-<code>-devdocs-translation` for a new dev-docs
+language (`add-de-devdocs-translation`,
+`add-da-it-devdocs-translation` for a two-language PR); `fix/<short-description>`
+for a correction to existing catalogs
+(`fix/de-upgrade-guide-grammar`); `maintenance/<short-description>` for
+tooling/process changes. Translating the end-user chapters instead
+(or as well) follows the same shape, just without `devdocs-` in the
+branch name if you're doing both together.
+
+**PR title**: `Add complete <Language> translation of dev-docs (development/)`
+for a new language. Match the exact phrasing above; this repo's merged
+PRs are consistent about it (see
+[#8](https://github.com/phpbbmodders/phpbbdocs-languages/pull/8),
+[#9](https://github.com/phpbbmodders/phpbbdocs-languages/pull/9),
+[#10](https://github.com/phpbbmodders/phpbbdocs-languages/pull/10)).
+
+**PR body**: two sections, `## Summary` and `## Verification`. Summary
+is a few bullets: what got translated, how much (entry counts, not just
+"most of it"), and any technique worth flagging (e.g. a bulk-copy
+shortcut for a formal/casual variant). Verification quotes the actual
+`devdocs-status`/`devdocs-check` output, not just "all tests pass":
+
+```markdown
+## Summary
+
+- Translates all 55 Sphinx dev-docs PO catalogs (5498 msgid entries) to 100% completion for `es`.
+
+## Verification
+
+- `devdocs-status es`: 100.0% completion, 5498/5498 translated, 0 fuzzy, 0 untranslated.
+- `devdocs-check es`: `Result: COMPLETE -- all 55 expected catalogs present and valid.`
+```
+
+This repo squash-merges: one commit lands on `main` per PR, so the
+individual commit message on your branch matters less than the PR
+title (GitHub uses the PR title as the squash commit's subject line by
+default).
+
 Any `docs/TODO/` writeup (terminology audit, human-review notes,
-supplementary glossary) belongs in `phpbbdocs-hugo` instead, alongside
-the doc conventions in `docs/translation-process-prompt.md`.
+supplementary glossary) is a separate commit, in the `phpbbdocs-hugo`
+repo instead, following the conventions in
+`docs/translation-process-prompt.md`.
 
 ## Ongoing workflow: updating an already-translated language
 
