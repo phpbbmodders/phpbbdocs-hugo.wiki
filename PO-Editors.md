@@ -19,10 +19,10 @@ source/target view, and catching syntax errors before you commit.
   translation) tool, not PO-specific. More setup than the three above,
   worth it mainly if you're translating multiple files at once and
   want cross-file translation memory.
-- **[POEditor](https://poeditor.com/)** — web-based, no install.
-  Import a `.po` file, edit in the browser, export the result. Useful
-  if you'd rather not install anything locally, though the desktop
-  editors above are simpler for a one-off contribution.
+
+All four are free. If you already use a paid translation platform and
+prefer it, nothing here requires switching: a `.po` file is a `.po`
+file regardless of what wrote it.
 
 Whichever you use, the actual requirement is just a syntactically
 valid `.po` file when you're done. `./translations.sh check <lang>` /
