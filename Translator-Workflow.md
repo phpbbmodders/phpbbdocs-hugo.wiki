@@ -65,6 +65,9 @@ Hand-translate the `msgstr` of every entry in:
 - `<languages-repo>/es/documentation/*.po` (7 files: the end-user chapters)
 - `<languages-repo>/es/development/**/*.po` (55 files: the dev-docs)
 
+Plain text works, but see [PO Editors](PO-Editors) for tools built for
+this file type (fuzzy/untranslated filtering, side-by-side source view).
+
 Leave code samples, file paths, URLs, and RST/DocBook markup
 untouched; only the translatable prose changes. See
 `docs/translation-process-prompt.md` for the fuller writing-conventions
