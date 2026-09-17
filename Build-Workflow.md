@@ -49,7 +49,7 @@ images, then runs `hugo`. This is the step that actually invokes
 ```
 
 Reconstructs translated dev-docs Markdown for one language at a time,
-directly into the real site content tree. Each `devdocs-build` assumes
+directly into the site content tree. Each `devdocs-build` assumes
 that language's PO catalogs already exist and are up to date: run
 `./translations.sh devdocs-check <lang>` first if unsure. Doesn't run
 `hugo` itself; follow with step 2 again to fold the result into a real
