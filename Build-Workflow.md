@@ -37,6 +37,14 @@ Transforms every `proteus_doc_<lang>.xml` into Hugo Markdown, copies
 images, then runs `hugo`. This is the step that actually invokes
 `hugo`; none of the other scripts below do.
 
+One line covers every language here, unlike step 3 below, because
+`content/<lang>/chapters/*.xml` (this step's source) is a committed,
+tracked file: a `git pull` already brings it up to date for whatever's
+translated so far, so there's nothing to regenerate per language first.
+`site/content/<lang>/development/` (step 3's target) is the opposite:
+entirely gitignored, never committed, so it exists only once
+`devdocs-build` actually runs for that language.
+
 ### 3. Build the developer docs, per language
 
 ```bash
