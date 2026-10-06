@@ -34,7 +34,9 @@ not synced by this script.
 ```
 
 Transforms every `proteus_doc_<lang>.xml` into Hugo Markdown, copies
-images, then runs `hugo`. This is the step that actually invokes
+images, runs `hugo`, then builds the Pagefind search indexes (needs
+Pagefind 1.5.2 or Node.js; see `build_search_index.sh` in the
+[Script Reference](Script-Reference)). This is the step that actually invokes
 `hugo`; none of the other scripts below do.
 
 One line covers every language here, unlike step 3 below, because

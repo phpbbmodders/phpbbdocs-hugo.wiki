@@ -139,7 +139,22 @@ reflect current upstream content.
 
 `language` defaults to `all`; `destination_dir` defaults to
 `site/public`. This is what actually invokes `hugo`; neither
-`translations.sh build` nor `devdocs-build` do.
+`translations.sh build` nor `devdocs-build` do. After `hugo`, it runs
+`build_search_index.sh` (below) on the same destination.
+
+### `build_search_index.sh`: build the search indexes
+
+```bash
+# Rebuild the Pagefind search indexes of an existing build
+./build_search_index.sh site/public
+```
+
+`phpbbdocs_hugo.sh` already runs this; run it on its own only to re-index
+a build without rebuilding it. Writes one [Pagefind](https://pagefind.app/)
+1.5.2 bundle per language and top-level section, at
+`<site_dir>/<lang>/<section>/pagefind/`, replacing any older bundles.
+Uses a `pagefind` 1.5.2 binary on `PATH` when there is one (much faster),
+otherwise `npx` (needs Node.js). Without arguments it prints its usage.
 
 ### `fill_translation_fallbacks.sh`: fill translation gaps
 
